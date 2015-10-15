@@ -1,0 +1,24 @@
+问:
+var $ = require('jquery');
+var CommonEvent=require("../../utils/react-common-action");
+var AjaxUtils = require('../../utils/ajax'); 
+
+永刚 这几个组件库里 咋引用
+
+答:
+1. jquery被直接使用标签引入页面, 故可以直接使用$选择器
+2. CommonEvent方法已经被弃用, 现在使用BSSform可以直接在submitAction中取得form的值, 也就是说:
+```
+<BSSForm submitAction={this.submitAction} jsonFormat={true} disabledName="不可用" disabledSubmitBtn={false} okButtonName="保存">
+                            <Input disName="输入" name="input2" />
+                        </BSSForm>
+这样的组件, 在submitAction方法中可以直接得到input值:
+submitAction:function(param){
+          console.log(param);
+     },
+```
+这个例子可以参考demo页面:
+http://ctyun.github.io/Mimiron-demo/base-demo/base-demo.html
+demo页面的源码可以在下面访问, 也可以下载Mimiron组件库直接查看:
+http://ctyun.github.io/Mimiron-demo/apidocs/files/components_demo_demo-all-components.js.html#l424
+3.Ajax操作现在直接由components暴露, 可以直接require引入了.
